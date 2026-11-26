@@ -10,27 +10,27 @@
   const SITE = {
     name: 'Heirs Multispecialist Hospital',
     short: 'Heirs',
-    tagline: 'Your Caring Family Hospital',
+    tagline: 'Excellence in Specialist Healthcare. Compassion in Every Encounter.',
     phone: '+234 708 562 5854',
     phoneHref: 'tel:+2347085625854',
     phone2: '+234 704 248 1085',
     phone2Href: 'tel:+2347042481085',
     whatsapp: 'https://wa.me/2347042481085?text=Hello%20Heirs%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment.',
     email: 'contact@heirsspecialisthospital.com.ng',
-    oye: 'Beside Aluko House, Irare Estate, Oye-Ekiti, Ekiti State',
+    oye: 'Irare Estate, No. 4 Aluko\'s House, Oye Local Government Area, Oye-Ekiti, Ekiti State',
     oyePhone: '09165910965',
     oyePhoneHref: 'tel:09165910965',
     ado: 'Plot 5, Road 4, Ilokun Phase 1, Ado-Ekiti, Ekiti State. Directly opposite PA Petrol Station, Ado-Iworoko Road',
     adoPhone: '0704 899 0112',
     adoPhoneHref: 'tel:07048990112',
-    mapsOye: 'https://www.google.com/maps/search/Heirs+Specialist+Hospital%2C+Beside+Aluko+House%2C+Irare+Estate%2C+Oye-Ekiti%2C+Ekiti+State',
+    mapsOye: 'https://www.google.com/maps/search/Heirs+Specialist+Hospital%2C+Irare+Estate%2C+Oye-Ekiti%2C+Ekiti+State',
     mapsAdo: 'https://www.google.com/maps/search/Plot+5+Road+4+Ilokun+Phase+1+Ado-Ekiti+PA+Petrol+Station',
     facebook: 'https://www.facebook.com/heirshospitaloyeekiti',
     twitter: 'https://x.com/heirsh60940',
     instagram: 'https://www.instagram.com/dranthoniasoje',
     youtube: 'https://www.youtube.com/@fosterproject2425',
     hoursShort: 'Mon–Fri 8am–8pm · Emergency 24/7',
-    footerBlurb: 'A world-class specialist hospital in Ekiti State, bringing the best of medical practice home and ending the need for medical tourism.',
+    footerBlurb: 'A leading private healthcare institution in Ekiti State with branches in Oye-Ekiti and Ado-Ekiti, providing comprehensive, accessible, patient-centred and evidence-based specialist healthcare.',
     credit: 'MASYS',
     year: new Date().getFullYear(),
     logo: '', foundersPhoto: ''
@@ -96,7 +96,7 @@
         { key: 'services', icon: 'stethoscope', t: 'Medical Services', d: 'Dialysis, CT scan, surgery, dental & more', href: '/services' },
         { key: 'department', icon: 'layout-grid', t: 'Departments', d: 'Specialist units across two branches', href: '/department' },
         { key: 'emergency', icon: 'siren', t: 'Emergency & ICU', d: '24/7 critical care, ambulance', href: '/services#emergency' },
-        { key: 'facilities', icon: 'hospital', t: 'Facilities', d: '50-bed hospital, solar-powered', href: '/about#facilities' },
+        { key: 'facilities', icon: 'hospital', t: 'Facilities', d: '35-bed hospital, solar-powered', href: '/about#facilities' },
         { key: 'book', icon: 'calendar-check', t: 'Book an Appointment', d: 'Online or by phone', href: '/contact#book' },
         { key: 'nhis', icon: 'shield-check', t: 'NHIS & Insurance', d: 'Accredited provider', href: '/faq#payments' }
       ]
@@ -228,7 +228,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pt-16 pb-12">
       <div class="lg:col-span-4">
         <a href="/" class="brand mb-5">${logo()}<span><span class="brand-name" style="color:#fff">Heirs</span><span class="brand-sub" style="color:var(--gold-500)">Multispecialist Hospital</span></span></a>
-        ${hide(SITE.tagline || SITE.footerBlurb, `<p class="text-sm leading-relaxed mb-6" style="max-width:34ch">${[SITE.tagline, SITE.footerBlurb].filter(Boolean).join('. ')}</p>`)}
+        ${hide(SITE.tagline || SITE.footerBlurb, `<p class="text-sm leading-relaxed mb-6" style="max-width:34ch">${[SITE.tagline, SITE.footerBlurb].filter(Boolean).map(s => String(s).trim().replace(/[.\s]+$/, '')).join('. ')}.</p>`)}
         ${hide(SITE.phone, `<div class="f-emergency">
           <div class="ic">${i('siren')}</div>
           <div><strong>24/7 Emergency Line</strong><span><a href="${SITE.phoneHref}">${SITE.phone}</a> · Ambulance available</span></div>
